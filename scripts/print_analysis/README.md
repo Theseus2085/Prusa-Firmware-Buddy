@@ -1,14 +1,20 @@
 # print_analysis — host-side analyses of the logged filament-width-sensor test print
 
 All scripts are **run from the test-print data folder** (the one that holds
-`testdruck1_kurz_fwlog.csv` / `testdruck1_kurz_raw.log`; in this workspace
-`Prusa-Firmware-Buddy/testprint_sessions/testdruck1/`, which is git-ignored).
-Every path inside the scripts is relative to the working directory, e.g.
+`testdruck1_kurz_fwlog.csv` / `testdruck1_kurz_raw.log`). Every path inside the
+scripts is relative to the working directory. The data of the 2026-11-16 test
+print is archived in the repository (`testprint_data/`, with its own README
+explaining the files, the format and why the start of the log is not
+synchronized); copy it out first so the archive stays unchanged, e.g.
 
 ```
-cd Prusa-Firmware-Buddy/testprint_sessions/testdruck1
-python ../../scripts/print_analysis/delayanalyse.py
+cp -r testprint_data/testdruck1 /tmp/testdruck1 && cd /tmp/testdruck1
+python <repo>/scripts/print_analysis/delayanalyse.py
 ```
+
+In the original workspace the same data also lives in the git-ignored capture
+folder `Prusa-Firmware-Buddy/testprint_sessions/testdruck1/` (run from there with
+`../../scripts/print_analysis/<script>.py`).
 
 `delayanalyse.py` is also the shared module (`load`, `steps_of`, `firmware_pos`,
 `Signals`) for the other delay scripts.

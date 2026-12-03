@@ -1,0 +1,544 @@
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo: FilWidth RX axis_a_mm=1.66 axis_b_mm=1.65 eq_mm=1.65
+File opened: /usb/TESTDR~1.GCO Size:681389
+FIRMWARE_NAME:Prusa-Firmware-Buddy 6.3.3-SENS1+10105 (Github) SOURCE_CODE_URL:https://github.com/prusa3d/Prusa-Firmware-Buddy PROTOCOL_VERSION:1.0 MACHINE_TYPE:Prusa-MK4 EXTRUDER_COUNT:1 UUID:cede2a2f-41a2-4748-9b12-c55c62f367ff
+Cap:SERIAL_XON_XOFF:0
+Cap:BINARY_FILE_TRANSFER:0
+Cap:EEPROM:0
+Cap:VOLUMETRIC:1
+Cap:AUTOREPORT_TEMP:1
+Cap:PROGRESS:0
+Cap:PRINT_JOB:1
+Cap:AUTOLEVEL:1
+Cap:Z_PROBE:1
+Cap:LEVELING_DATA:1
+Cap:BUILD_PERCENT:0
+Cap:SOFTWARE_POWER:1
+Cap:TOGGLE_LIGHTS:0
+Cap:CASE_LIGHT_BRIGHTNESS:0
+Cap:EMERGENCY_PARSER:0
+Cap:PROMPT_SUPPORT:0
+Cap:AUTOREPORT_SD_STATUS:0
+Cap:THERMAL_PROTECTION:1
+Cap:MOTION_MODES:0
+Cap:CHAMBER_TEMPERATURE:0
+ T:170.19/170.00 B:60.02/60.00 X:30.14/36.00 A:38.79/0.00 @:43 B@:47 HBR@:55 W:0
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:busy: processing
+echo:endstops hit:  X:-136.08
+echo:== Precise Homing axis X try 0 ==
+echo:Homing sensitivity: already calibrated to -2
+echo:endstops hit:  X:-10.00
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:busy: processing
+echo:endstops hit:  X:-10.00
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:endstops hit:  X:-10.00
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.66 eq_mm=1.66
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:endstops hit:  X:-10.00
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:busy: processing
+echo:endstops hit:  X:-10.00
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:endstops hit:  X:-10.00
+echo:busy: processing
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:endstops hit:  X:-10.00
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo: FilWidth RX axis_a_mm=1.66 axis_b_mm=1.65 eq_mm=1.66
+echo:busy: processing
+echo:endstops hit:  X:-10.00
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 Not yet calibrated.
+echo:endstops hit:  X:-10.00
+echo:busy: processing
+echo:endstops hit:  X:-10.00
+echo:    homing probe offset: 0.00 divisor: 1.02 mscnt: 272 calibration offset: 0
+echo:Probe classified as perfect.
+echo:Backoff ipos:-13408
+echo:== Precise Homing axis Y try 0 ==
+echo:Homing sensitivity: already calibrated to -3
+echo:endstops hit:  Y:-41.69
+echo:busy: processing
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:endstops hit:  Y:-10.00
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:endstops hit:  Y:-10.00
+echo:busy: processing
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:endstops hit:  Y:-10.00
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:busy: processing
+echo:endstops hit:  Y:-10.00
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:endstops hit:  Y:-10.00
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:endstops hit:  Y:-10.00
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:busy: processing
+echo:endstops hit:  Y:-10.00
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 Not yet calibrated.
+echo:endstops hit:  Y:-10.00
+echo:busy: processing
+echo:endstops hit:  Y:-10.00
+echo:    homing probe offset: 0.00 divisor: 0.99 mscnt: 752 calibration offset: 0
+echo:Probe classified as perfect.
+echo:Backoff ipos:-16577
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:busy: processing
+echo:busy: processing
+echo:busy: processing
+echo:endstops hit:  Z:-2.82
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:busy: processing
+echo:busy: processing
+X:14.00 Y:-4.00 Z:2.00 E:0.00 Count X:1400 Y:-400 Z:800
+echo:Starting probe at 1
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:busy: processing
+echo:endstops hit:  Z:0.02
+echo:Probe classified as NOK (feature-out-of-range)
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:0.53
+echo:Probe classified as NOK (sanity-check)
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:Starting probe at 1
+echo:endstops hit:  Z:2.00
+echo:Probe classified as NOK (not-ready)
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.54
+echo:busy: processing
+echo:Probe classified as NOK (feature-out-of-range)
+echo:Starting probe at 1
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.66 eq_mm=1.65
+echo:busy: processing
+echo:endstops hit:  Z:0.00
+echo:Probe classified as NOK (feature-out-of-range)
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:0.00
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:0.01
+echo:Probe classified as NOK (feature-out-of-range)
+echo:busy: processing
+echo:Starting probe at 1
+echo:endstops hit:  Z:0.00
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:busy: processing
+echo:Probe classified as NOK (feature-out-of-range)
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.00
+echo:Probe classified as clean and OK
+echo:busy: processing
+echo:Starting probe at 1
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.65 eq_mm=1.65
+echo:endstops hit:  Z:-0.00
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.00
+echo:Probe classified as clean and OK
+echo: FilWidth RX axis_a_mm=1.65 axis_b_mm=1.66 eq_mm=1.65
+Default storage slot 0 selected.
+Mesh invalidated. Probing mesh.
+echo:busy: processing
+echo:busy: processing
+echo:Starting probe at 1
+echo: FilWidth RX axis_a_mm=1.51 axis_b_mm=1.77 eq_mm=1.63
+echo:busy: processing
+echo:busy: processing
+echo:endstops hit:  Z:-0.24
+echo:Probe classified as clean and OK
+echo: FilWidth RX axis_a_mm=1.51 axis_b_mm=1.76 eq_mm=1.63
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.11
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.19
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.32
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.34
+echo: FilWidth RX axis_a_mm=1.57 axis_b_mm=1.76 eq_mm=1.66
+echo:Probe classified as clean and OK
+echo:busy: processing
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.33
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.29
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.20
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.20
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.21
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.15
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:0.00
+echo: FilWidth RX axis_a_mm=1.59 axis_b_mm=1.71 eq_mm=1.65
+echo:Probe classified as clean and OK
+echo:busy: processing
+echo:Starting probe at 1
+echo:endstops hit:  Z:0.19
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.04
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:0.05
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo: FilWidth RX axis_a_mm=1.51 axis_b_mm=1.77 eq_mm=1.63
+echo:endstops hit:  Z:0.11
+echo:Probe classified as clean and OK
+echo:busy: processing
+echo:Starting probe at 1
+echo:endstops hit:  Z:0.04
+echo:Probe classified as NOK (feature-out-of-range)
+echo:busy: processing
+echo:Re-tared with offset 26.73
+echo:Starting probe at 1
+echo:endstops hit:  Z:0.05
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:busy: processing
+echo:endstops hit:  Z:-0.09
+echo: FilWidth RX axis_a_mm=1.54 axis_b_mm=1.76 eq_mm=1.65
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.13
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.14
+echo:Probe classified as clean and OK
+echo:busy: processing
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.15
+echo:Probe classified as clean and OK
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+X:12.50 Y:73.50 Z:2.00 E:-2.00 Count X:1250 Y:7350 Z:800
+echo:Starting probe at 1
+echo:busy: processing
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+echo:endstops hit:  Z:-0.01
+echo:busy: processing
+echo:Probe classified as clean and OK
+echo:Starting probe at 1
+echo:endstops hit:  Z:-0.04
+echo:busy: processing
+echo:Probe classified as clean and OK
+X:12.50 Y:10.50 Z:2.00 E:-2.00 Count X:1250 Y:1050 Z:800
+Extrapolating mesh...
+done
+Unified Bed Leveling System v1.01 active
+ T:170.17/230.00 B:60.00/60.00 X:28.86/36.00 A:40.23/0.00 @:62 B@:70 HBR@:55 W:?
+ T:170.18/230.00 B:59.98/60.00 X:28.86/36.00 A:40.23/0.00 @:255 B@:74 HBR@:55 W:?
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+ T:170.36/230.00 B:59.96/60.00 X:28.92/36.00 A:40.30/0.00 @:255 B@:83 HBR@:55 W:?
+echo:busy: processing
+ T:171.10/230.00 B:59.98/60.00 X:28.94/36.00 A:40.28/0.00 @:255 B@:71 HBR@:55 W:?
+ T:172.41/230.00 B:59.98/60.00 X:28.95/36.00 A:40.23/0.00 @:255 B@:69 HBR@:55 W:?
+echo:busy: processing
+ T:173.89/230.00 B:59.93/60.00 X:28.97/36.00 A:40.31/0.00 @:255 B@:89 HBR@:55 W:?
+ T:175.96/230.00 B:59.97/60.00 X:28.98/36.00 A:40.25/0.00 @:255 B@:73 HBR@:55 W:?
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.64 axis_b_mm=1.67 eq_mm=1.65
+ T:178.21/230.00 B:60.00/60.00 X:29.03/36.00 A:40.27/0.00 @:255 B@:62 HBR@:55 W:?
+ T:180.18/230.00 B:59.96/60.00 X:29.04/36.00 A:40.27/0.00 @:255 B@:78 HBR@:55 W:?
+echo:busy: processing
+ T:182.95/230.00 B:60.01/60.00 X:29.05/36.00 A:40.28/0.00 @:255 B@:58 HBR@:55 W:?
+ T:185.83/230.00 B:60.01/60.00 X:29.10/36.00 A:40.33/0.00 @:255 B@:59 HBR@:55 W:?
+echo:busy: processing
+ T:188.18/230.00 B:60.04/60.00 X:29.15/36.00 A:40.34/0.00 @:255 B@:51 HBR@:55 W:?
+ T:190.91/230.00 B:60.08/60.00 X:29.21/36.00 A:40.33/0.00 @:255 B@:38 HBR@:55 W:?
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+ T:193.56/230.00 B:60.08/60.00 X:29.26/36.00 A:40.33/0.00 @:255 B@:41 HBR@:55 W:?
+ T:195.76/230.00 B:60.09/60.00 X:29.30/36.00 A:40.38/0.00 @:255 B@:39 HBR@:55 W:?
+echo:busy: processing
+ T:198.31/230.00 B:60.04/60.00 X:29.36/36.00 A:40.38/0.00 @:255 B@:63 HBR@:55 W:?
+ T:200.99/230.00 B:60.08/60.00 X:29.42/36.00 A:40.39/0.00 @:245 B@:49 HBR@:55 W:?
+echo:busy: processing
+ T:203.53/230.00 B:60.06/60.00 X:29.47/36.00 A:40.38/0.00 @:196 B@:55 HBR@:55 W:?
+echo: FilWidth RX axis_a_mm=1.64 axis_b_mm=1.67 eq_mm=1.65
+ T:206.35/230.00 B:60.04/60.00 X:29.61/36.00 A:40.41/0.00 @:149 B@:66 HBR@:55 W:?
+echo:busy: processing
+ T:209.04/230.00 B:60.12/60.00 X:29.57/36.00 A:40.44/0.00 @:110 B@:37 HBR@:55 W:?
+ T:210.90/230.00 B:60.08/60.00 X:29.64/36.00 A:40.41/0.00 @:93 B@:52 HBR@:55 W:?
+echo:busy: processing
+ T:212.84/230.00 B:60.04/60.00 X:29.87/36.00 A:40.44/0.00 @:81 B@:68 HBR@:55 W:?
+ T:214.29/230.00 B:60.08/60.00 X:29.90/36.00 A:40.45/0.00 @:84 B@:52 HBR@:55 W:?
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+ T:215.30/230.00 B:60.08/60.00 X:29.89/36.00 A:40.44/0.00 @:89 B@:50 HBR@:55 W:?
+ T:216.17/230.00 B:59.98/60.00 X:30.08/36.00 A:40.44/0.00 @:104 B@:85 HBR@:55 W:?
+echo:busy: processing
+ T:216.86/230.00 B:60.05/60.00 X:30.11/36.00 A:40.45/0.00 @:123 B@:58 HBR@:55 W:?
+ T:217.53/230.00 B:60.02/60.00 X:30.19/36.00 A:40.48/0.00 @:143 B@:67 HBR@:55 W:?
+echo:busy: processing
+ T:218.12/230.00 B:59.98/60.00 X:30.38/36.00 A:40.50/0.00 @:152 B@:81 HBR@:55 W:?
+ T:218.72/230.00 B:60.02/60.00 X:30.29/36.00 A:40.50/0.00 @:166 B@:64 HBR@:55 W:?
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.64 axis_b_mm=1.67 eq_mm=1.65
+ T:219.50/230.00 B:60.05/60.00 X:30.40/36.00 A:40.48/0.00 @:169 B@:53 HBR@:55 W:?
+ T:220.13/230.00 B:60.05/60.00 X:30.51/36.00 A:40.48/0.00 @:170 B@:53 HBR@:55 W:?
+echo:busy: processing
+ T:221.31/230.00 B:60.05/60.00 X:30.47/36.00 A:40.52/0.00 @:156 B@:53 HBR@:55 W:?
+ T:222.52/230.00 B:60.08/60.00 X:30.45/36.00 A:40.55/0.00 @:141 B@:43 HBR@:55 W:?
+echo:busy: processing
+ T:223.54/230.00 B:60.05/60.00 X:30.58/36.00 A:40.53/0.00 @:128 B@:53 HBR@:55 W:?
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+ T:224.68/230.00 B:60.02/60.00 X:30.67/36.00 A:40.50/0.00 @:117 B@:63 HBR@:55 W:?
+echo:busy: processing
+ T:225.87/230.00 B:60.05/60.00 X:30.62/36.00 A:40.56/0.00 @:103 B@:52 HBR@:55 W:?
+ T:226.72/230.00 B:60.05/60.00 X:30.68/36.00 A:40.55/0.00 @:96 B@:52 HBR@:55 W:?
+echo:busy: processing
+ T:227.65/230.00 B:60.02/60.00 X:30.78/36.00 A:40.58/0.00 @:90 B@:61 HBR@:55 W:?
+ T:228.37/230.00 B:60.04/60.00 X:30.75/36.00 A:40.55/0.00 @:90 B@:57 HBR@:55 W:?
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+ T:228.94/230.00 B:60.06/60.00 X:30.71/36.00 A:40.58/0.00 @:89 B@:46 HBR@:55 W:?
+ T:229.51/230.00 B:60.00/60.00 X:30.92/36.00 A:40.64/0.00 @:90 B@:71 HBR@:55 W:4
+echo:busy: processing
+ T:229.85/230.00 B:60.04/60.00 X:30.86/36.00 A:40.58/0.00 @:98 B@:57 HBR@:55 W:3
+ T:230.28/230.00 B:60.08/60.00 X:30.87/36.00 A:40.59/0.00 @:96 B@:42 HBR@:55 W:2
+echo:busy: processing
+ T:230.61/230.00 B:60.04/60.00 X:31.07/36.00 A:40.63/0.00 @:98 B@:58 HBR@:55 W:1
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+ T:231.04/230.00 B:60.06/60.00 X:31.06/36.00 A:40.66/0.00 @:95 B@:48 HBR@:55 W:0
+echo:busy: processing
+X:0.00 Y:-4.00 Z:15.00 E:0.00 Count X:0 Y:-400 Z:6018
+X:0.00 Y:-4.00 Z:15.00 E:0.00 Count X:0 Y:-400 Z:6018
+X:51.00 Y:-4.00 Z:0.20 E:0.00 Count X:0 Y:-400 Z:6018
+echo:busy: processing
+echo:busy: processing
+echo: FilWidth RX axis_a_mm=1.63 axis_b_mm=1.67 eq_mm=1.65
+FWLOG,time_ms,x_mm,y_mm,e_factor,msteps_raw,msteps_corr,axis_a_mm,axis_b_mm,ellipse_area_mm2
+FWLOG,725809,228.76,118.34,1.00,5,5,1.75,1.75,2.41
+FWLOG,725823,228.77,118.43,1.00,5,5,1.75,1.75,2.41
+FWLOG,725839,228.77,125.57,1.00,367,367,1.75,1.75,2.41
+FWLOG,725855,228.76,125.66,1.00,5,5,1.75,1.75,2.41
+FWLOG,725871,228.74,125.74,1.00,6,6,1.75,1.75,2.41
+FWLOG,725887,228.66,125.76,1.00,5,5,1.75,1.75,2.41
+FWLOG,725903,228.57,125.78,1.00,5,5,1.75,1.75,2.41
+FWLOG,725919,223.64,125.78,1.00,253,253,1.75,1.75,2.41
+FWLOG,725935,218.71,125.78,1.00,254,254,1.75,1.75,2.41
+FWLOG,725951,213.79,125.78,1.00,253,253,1.75,1.75,2.41
+FWLOG,725967,208.86,125.78,1.00,254,254,1.75,1.75,2.41
+FWLOG,725983,203.93,125.78,1.00,253,253,1.75,1.75,2.41
+FWLOG,725999,199.00,125.78,1.00,254,254,1.75,1.75,2.41
+FWLOG,726027,194.07,125.78,1.00,254,254,1.75,1.75,2.41
+FWLOG,726031,189.14,125.78,1.00,253,253,1.75,1.75,2.41
+FWLOG,726047,184.21,125.78,1.00,254,254,1.75,1.75,2.41
+FWLOG,726063,179.29,125.78,1.00,253,253,1.75,1.75,2.41
+FWLOG,726079,174.36,125.78,1.00,254,254,1.75,1.75,2.41
+FWLOG,726095,169.43,125.78,1.00,253,253,1.75,1.75,2.41
+FWLOG,726111,169.34,125.76,1.00,5,5,1.75,1.75,2.41
+FWLOG,726127,169.26,125.74,1.00,5,5,1.75,1.75,2.41
+FWLOG,726143,169.24,125.66,1.00,6,6,1.75,1.75,2.41
+FWLOG,726159,169.23,125.57,1.00,4,4,1.75,1.75,2.41
+FWLOG,726175,169.23,118.43,1.00,368,368,1.75,1.75,2.41
+FWLOG,726203,169.24,118.34,1.00,5,5,1.75,1.75,2.41
+FWLOG,726207,169.26,118.26,1.00,5,5,1.75,1.75,2.41
+FWLOG,726223,169.34,118.24,1.00,5,5,1.75,1.75,2.41
+FWLOG,726243,169.43,118.22,1.00,5,5,1.75,1.75,2.41
+FWLOG,726288,174.36,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,726360,179.29,118.22,1.00,253,253,1.75,1.75,2.41
+FWLOG,726395,184.21,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,726404,189.14,118.22,1.00,253,253,1.75,1.75,2.41
+FWLOG,726410,194.07,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,726617,199.00,118.22,1.00,253,253,1.75,1.75,2.41
+FWLOG,726623,203.93,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,726629,208.86,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,726636,213.79,118.22,1.00,253,253,1.75,1.75,2.41
+FWLOG,726643,218.71,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,726778,223.64,118.22,1.00,253,253,1.75,1.75,2.41
+FWLOG,726901,228.57,118.22,1.00,254,254,1.75,1.75,2.41
+FWLOG,727025,228.66,118.24,1.00,5,5,1.75,1.75,2.41
+FWLOG,727148,228.68,118.25,1.00,1,1,1.75,1.75,2.41
+FWLOG,727148,228.77,118.64,1.00,1,1,1.75,1.75,2.41
+FWLOG,727271,228.77,118.64,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,728169,228.09,88.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,728175,224.91,88.09,1.00,184,184,1.75,1.75,2.41
+FWLOG,728381,224.91,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,728386,228.09,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,728392,228.09,88.03,1.00,181,181,1.75,1.75,2.41
+FWLOG,728407,224.45,88.55,1.00,237,237,1.75,1.75,2.41
+FWLOG,728541,224.45,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,728665,228.55,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,728788,228.55,88.49,1.00,233,233,1.75,1.75,2.41
+FWLOG,729034,228.15,88.55,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,729404,226.88,85.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,729527,227.70,85.91,1.00,74,74,1.75,1.75,2.41
+FWLOG,729650,227.70,86.63,1.00,46,46,1.75,1.75,2.41
+FWLOG,729774,226.37,85.30,1.00,121,121,1.75,1.75,2.41
+FWLOG,729918,225.65,85.30,1.00,46,46,1.75,1.75,2.41
+FWLOG,729926,227.70,87.35,1.00,186,186,1.75,1.75,2.41
+FWLOG,729942,227.70,87.70,1.00,23,23,1.75,1.75,2.41
+FWLOG,729970,227.35,87.70,1.00,22,22,1.75,1.75,2.41
+FWLOG,730015,225.30,85.65,1.00,186,186,1.75,1.75,2.41
+FWLOG,730035,225.30,86.37,1.00,46,46,1.75,1.75,2.41
+FWLOG,730050,226.63,87.70,1.00,121,121,1.75,1.75,2.41
+echo: FilWidth RX axis_a_mm=1.51 axis_b_mm=1.77 eq_mm=1.63
+FWLOG,730067,225.91,87.70,1.00,46,46,1.75,1.75,2.41
+FWLOG,730080,225.09,86.88,1.00,74,74,1.75,1.75,2.41
+FWLOG,730100,225.09,86.88,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,730240,215.09,88.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,730373,211.91,88.09,1.00,184,184,1.75,1.75,2.41
+FWLOG,730502,211.91,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,730635,215.09,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,730760,215.09,88.03,1.00,181,181,1.75,1.75,2.41
+FWLOG,730935,211.45,88.55,1.00,237,237,1.75,1.75,2.41
+FWLOG,731087,211.45,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,731243,215.55,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,731395,215.55,88.49,1.00,233,233,1.75,1.75,2.41
+FWLOG,731439,215.15,88.55,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,731546,213.88,85.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,731608,214.70,85.91,1.00,74,74,1.75,1.75,2.41
+FWLOG,731650,214.70,86.63,1.00,46,46,1.75,1.75,2.41
+FWLOG,731735,213.37,85.30,1.00,121,121,1.75,1.75,2.41
+FWLOG,731780,212.65,85.30,1.00,46,46,1.75,1.75,2.41
+FWLOG,731893,214.70,87.35,1.00,186,186,1.75,1.75,2.41
+FWLOG,731920,214.70,87.70,1.00,23,23,1.75,1.75,2.41
+FWLOG,731949,214.35,87.70,1.00,22,22,1.75,1.75,2.41
+FWLOG,732067,212.30,85.65,1.00,186,186,1.75,1.75,2.41
+FWLOG,732114,212.30,86.37,1.00,46,46,1.75,1.75,2.41
+FWLOG,732202,213.63,87.70,1.00,121,121,1.75,1.75,2.41
+FWLOG,732251,212.91,87.70,1.00,46,46,1.75,1.75,2.41
+FWLOG,732312,212.09,86.88,1.00,74,74,1.75,1.75,2.41
+FWLOG,732341,212.09,86.88,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,732503,202.09,88.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,732636,198.91,88.09,1.00,184,184,1.75,1.75,2.41
+FWLOG,732765,198.91,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,732898,202.09,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,733023,202.09,88.03,1.00,181,181,1.75,1.75,2.41
+FWLOG,733198,198.45,88.55,1.00,237,237,1.75,1.75,2.41
+FWLOG,733350,198.45,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,733506,202.55,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,733658,202.55,88.49,1.00,233,233,1.75,1.75,2.41
+FWLOG,733702,202.15,88.55,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,733809,200.88,85.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,733871,201.70,85.91,1.00,74,74,1.75,1.75,2.41
+FWLOG,733913,201.70,86.63,1.00,46,46,1.75,1.75,2.41
+FWLOG,733998,200.37,85.30,1.00,121,121,1.75,1.75,2.41
+FWLOG,734043,199.65,85.30,1.00,46,46,1.75,1.75,2.41
+FWLOG,734156,201.70,87.35,1.00,186,186,1.75,1.75,2.41
+FWLOG,734183,201.70,87.70,1.00,23,23,1.75,1.75,2.41
+FWLOG,734212,201.35,87.70,1.00,22,22,1.75,1.75,2.41
+FWLOG,734330,199.30,85.65,1.00,186,186,1.75,1.75,2.41
+FWLOG,734377,199.30,86.37,1.00,46,46,1.75,1.75,2.41
+FWLOG,734465,200.63,87.70,1.00,121,121,1.75,1.75,2.41
+FWLOG,734514,199.91,87.70,1.00,46,46,1.75,1.75,2.41
+FWLOG,734575,199.09,86.88,1.00,74,74,1.75,1.75,2.41
+FWLOG,734604,199.09,86.88,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,734766,189.09,88.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,734899,185.91,88.09,1.00,184,184,1.75,1.75,2.41
+FWLOG,735028,185.91,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,735161,189.09,84.91,1.00,184,184,1.75,1.75,2.41
+FWLOG,735286,189.09,88.03,1.00,181,181,1.75,1.75,2.41
+echo: FilWidth RX axis_a_mm=1.52 axis_b_mm=1.76 eq_mm=1.64
+FWLOG,735461,185.45,88.55,1.00,237,237,1.75,1.75,2.41
+FWLOG,735613,185.45,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,735769,189.55,84.45,1.00,237,237,1.75,1.75,2.41
+FWLOG,735921,189.55,88.49,1.00,233,233,1.75,1.75,2.41
+FWLOG,735965,189.15,88.55,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,736072,187.88,85.09,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,736134,188.70,85.91,1.00,74,74,1.75,1.75,2.41
+FWLOG,736176,188.70,86.63,1.00,46,46,1.75,1.75,2.41
+FWLOG,736260,187.37,85.30,1.00,121,121,1.75,1.75,2.41
+FWLOG,736305,186.65,85.30,1.00,46,46,1.75,1.75,2.41
+FWLOG,736419,188.70,87.35,1.00,186,186,1.75,1.75,2.41
+FWLOG,736446,188.70,87.70,1.00,23,23,1.75,1.75,2.41
+FWLOG,736475,188.35,87.70,1.00,22,22,1.75,1.75,2.41
+FWLOG,736593,186.30,85.65,1.00,186,186,1.75,1.75,2.41
+FWLOG,736640,186.30,86.37,1.00,46,46,1.75,1.75,2.41
+FWLOG,736728,187.63,87.70,1.00,121,121,1.75,1.75,2.41
+FWLOG,736777,186.91,87.70,1.00,46,46,1.75,1.75,2.41
+FWLOG,736838,186.09,86.88,1.00,74,74,1.75,1.75,2.41
+FWLOG,736867,186.09,86.88,1.00,-1064,1064,1.75,1.75,2.41
+FWLOG,738183,143.53,84.22,1.00,1064,1064,1.75,1.75,2.41
+FWLOG,738198,148.41,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738227,153.29,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738284,158.17,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738301,163.05,84.22,1.00,252,252,1.75,1.75,2.41
+FWLOG,738335,167.93,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738397,172.81,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738439,177.69,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738523,182.57,84.22,1.00,251,251,1.75,1.75,2.41
+FWLOG,738568,182.66,84.24,1.00,5,5,1.75,1.75,2.41
+FWLOG,738683,182.74,84.26,1.00,5,5,1.75,1.75,2.41
+FWLOG,738709,182.76,84.34,1.00,5,5,1.75,1.75,2.41
+FWLOG,738737,182.77,84.43,1.00,5,5,1.75,1.75,2.41
+FWLOG,738856,182.77,86.87,1.00,126,126,1.75,1.75,2.41
+FWLOG,738903,182.76,86.96,1.00,5,5,1.75,1.75,2.41
+FWLOG,738991,182.74,87.04,1.00,5,5,1.75,1.75,2.41
+FWLOG,739039,182.66,87.06,1.00,5,5,1.75,1.75,2.41
+FWLOG,739101,182.57,87.07,1.00,5,5,1.75,1.75,2.41
+FWLOG,739130,177.68,87.07,1.00,251,251,1.75,1.75,2.41
+FWLOG,739175,172.79,87.07,1.00,252,252,1.75,1.75,2.41
+FWLOG,739195,167.89,87.07,1.00,252,252,1.75,1.75,2.41
+FWLOG,739217,163.00,87.07,1.00,252,252,1.75,1.75,2.41
+FWLOG,739225,158.11,87.07,1.00,251,251,1.75,1.75,2.41
+FWLOG,739239,153.21,87.07,1.00,252,252,1.75,1.75,2.41
+FWLOG,739254,148.32,87.07,1.00,252,252,1.75,1.75,2.41
+FWLOG,739267,143.43,87.07,1.00,252,252,1.75,1.75,2.41
+FWLOG,739281,143.34,87.09,1.00,4,4,1.75,1.75,2.41
+FWLOG,739299,143.26,87.11,1.00,6,6,1.75,1.75,2.41
+FWLOG,739329,143.24,87.19,1.00,5,5,1.75,1.75,2.40
+FWLOG,739345,143.23,87.28,1.00,5,5,1.75,1.75,2.40
+FWLOG,739413,143.23,89.72,1.00,125,125,1.75,1.75,2.41
+FWLOG,739446,143.24,89.81,1.00,5,5,1.75,1.75,2.40
+FWLOG,739594,143.26,89.89,1.00,5,5,1.75,1.75,2.40
+FWLOG,739716,143.34,89.91,1.00,6,6,1.75,1.75,2.41
+FWLOG,739838,143.43,89.93,1.00,4,4,1.75,1.75,2.41
