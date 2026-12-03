@@ -81,7 +81,7 @@ Buildnummer = `git rev-list --count HEAD`, Commit vor dem Build; Produkte in `bu
 
 Firmware-Stand auf dem Drucker **[NOTIZ]**: 6.3.3-SENS1+10105 (geflasht 2026-11-16). Build 10114 liegt lokal beim Nutzer als `.bbf` bereit und ist **nicht geflasht** — Flashen macht nur der Nutzer.
 
-Diff ab Gabelpunkt: liegt als Kopie bei (`testprint_data/docs/`, vorletzte Zeile der Tabelle) oder im Klon neu erzeugen: `git diff 77255c9c85 HEAD -- . ':!testprint_data'` bzw. mit `-w`.
+Diff ab Gabelpunkt: liegt als Kopie bei (`testprint_data/docs/`, vorletzte Zeile der Tabelle) oder im Klon neu erzeugen: `git diff 77255c9c85 HEAD -- . ':!testprint_data'` bzw. mit `-w`. Ein im Klon neu erzeugter Diff ist inhaltsgleich mit der Kopie; nur die Abkürzungen in den `index`-Zeilen sind kürzer (Git richtet sie nach der Zahl der Objekte im Repo) — beim Vergleichen diese Zeilen ausklammern, z. B. mit `grep -v '^index '`.
 
 **Zusätzlich im Firmware-Klon: der Ordner `testprint_data/`** (seit dem 03.12.2026 getrackt, auf Wunsch des Nutzers, als Ganzes entfernbar — `git rm -r testprint_data`). Er enthält alles, was kein Quellcode ist: die Testdruckdaten, Ergebnisse, Erklärungen und Doks. Datei für Datei:
 
@@ -140,6 +140,7 @@ FWLOG-Format: Firmware 10105 (Testdruck) 9 Spalten `time_ms,x,y,e_factor,msteps_
 | *(Titel `testprint_data: archive …`)* | `d5ad77e014`: `testprint_data/` — Testdruckdaten, Ergebnisse, README mit Erklärungen, Snapshots von `AGENTS.md`, diesem Handoff und dem Runbook | nur Daten/Dokumentation |
 | *(Titel `testprint_data: refresh the handoff snapshot`)* | nur `testprint_data/docs/HANDOFF_KETTENREVIEW.md` (diese Datei) und zwei berichtigte Angaben in `testprint_data/README.md` (Zahl der Graphen; Rohlog gegen CSV) | nur Dokumentation |
 | *(Titel `testprint_data: handoff for an off-machine review`)* | nur `testprint_data/`: Diff-Dateien als Kopie nach `docs/`, Hinweise darauf in `AGENTS.md` und `README.md`, dieses Handoff auf „Klon auf einer Remote-Maschine“ umgestellt (vorher: lokale Windows-Pfade) | nur Dokumentation |
+| *(Titel `testprint_data: note the hash abbreviations in the handoff`)* | ein Satz im Handoff (Abschnitt 1): im frischen Klon sind die Abkürzungen in den `index`-Zeilen des Diffs kürzer als in der Kopie | nur Dokumentation |
 
 Alle sind gepusht; seit `3ab15cf6fd` enthält HEAD keine Firmware-Änderung mehr.
 
