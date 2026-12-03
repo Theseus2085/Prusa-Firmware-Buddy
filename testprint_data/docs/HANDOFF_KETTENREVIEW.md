@@ -64,29 +64,46 @@ Workspace-Root `C:\Users\groll1960\Workspace\Ipf\Firmware_Dev_Paper\` — **kein
 |---|---|
 | `AGENTS.md` | Projektreferenz (heute aktualisiert). **Zuerst lesen.** |
 | `HANDOFF_KETTENREVIEW.md` | diese Datei |
-| `firmware_changes_full.diff` | `git diff 77255c9c85 HEAD` im Firmware-Repo, Stand HEAD `26469b627b`: 41 Dateien, 694 KB |
+| `firmware_changes_full.diff` | `git diff 77255c9c85 HEAD -- . ':!testprint_data'` im Firmware-Repo (ohne den Datenordner), Stand ab HEAD `d5ad77e014`: 41 Dateien, 694 KB |
 | `firmware_changes_full_nowhitespace.diff` | dito mit `-w` (408 KB), besser lesbar — planner.cpp/temperature.cpp sind großteils Umformatierung |
 | `Messergebnisse_Testdruck1\` | Ergebnisordner fürs Paper: `ZUSAMMENFASSUNG_TESTDRUCK1.md`, `AUSWERTUNG_TESTDRUCK1.md`, `testdruck1_kurz_clean.csv`, `Graphen\` (10 PNG) |
 | `RUNBOOK_TESTDRUCK.md` | Ablauf eines protokollierten Testdrucks |
 | `HANDOFF_GCODE_VIEWER.md`, `GOAL_PROMPT.md`, `gcode_viewer_design\`, `fwlog_viewer\` | anderer Auftrag (FWLOG-G-Code-Viewer). `fwlog_viewer` ist ein lokales Git-Repo ohne Remote. Nicht Teil dieses Auftrags. Die Skript-Pfade in `HANDOFF_GCODE_VIEWER.md` sind veraltet (Abschnitt 3.2) |
 | `pipeline_test.py` | **veraltete Kopie** (41 Checks). Gültig ist `Prusa-Firmware-Buddy\scripts\pipeline_test.py` (60 Checks) |
-| `testprint_sessions\` (Root) | leeres Relikt — die Daten liegen im Repo-Ordner |
+| `testprint_sessions\testdruck1\` (Root) | Relikt vom Slicen am 16.11. (relative Ausgabepfade): 3MF-/STL-Varianten, die lange G-code-Variante `testdruck1.gcode` (verworfen) und `testdruck1_kurz.gcode`, leerer Ordner `ps_datadir\` — keine Druckdaten |
 | `cheatsheet\`, `crash_dumps\`, `test_gcode\` | ohne Bezug zu diesem Auftrag |
 
 Repos:
 
 | Repo | Remote / Branch | Stand |
 |---|---|---|
-| `Prusa-Firmware-Buddy\` | `origin` = https://github.com/Theseus2085/Prusa-Firmware-Buddy (Branch `3_sensor_module`), `upstream` = prusa3d | Gabelpunkt `77255c9c85` (offizielles 6.3.3); HEAD = Commit `testprint_data: archive the 2026-11-16 logged test print with its evaluation`, 36 Commits über dem Gabelpunkt, Arbeitsbaum sauber, nichts Ungepushtes. Seit `26469b627b` ändert sich kein Firmware-Code mehr |
+| `Prusa-Firmware-Buddy\` | `origin` = https://github.com/Theseus2085/Prusa-Firmware-Buddy (Branch `3_sensor_module`), `upstream` = prusa3d | Gabelpunkt `77255c9c85` (offizielles 6.3.3). HEAD = `d5ad77e014`, Titel `testprint_data: archive the 2026-11-16 logged test print with its evaluation` (36 Commits über dem Gabelpunkt) — oder, wenn dieses Handoff nach dem Push nochmal berichtigt wurde, der direkt darauf folgende Commit mit dem Titel `testprint_data: refresh the handoff snapshot` (37), der nur die Kopie dieses Handoffs und zwei Angaben in der README des Datenordners austauscht. In beiden Fällen Arbeitsbaum sauber, nichts Ungepushtes. Seit `3ab15cf6fd` ändert sich kein Firmware-Code mehr |
 | `sensor-module\` | `origin` = https://github.com/Theseus2085/sensor-module (Branch `main`) | HEAD `947ed86` (FW 0.7.1), sauber, gepusht |
 
 Diff ab Gabelpunkt neu erzeugen (im Firmware-Repo): `git diff 77255c9c85 HEAD -- . ':!testprint_data'` bzw. mit `-w`.
 
-**Testdruckdaten im Repo:** `Prusa-Firmware-Buddy\testprint_data\` (seit heute getrackt, auf Wunsch des Nutzers, als Ganzes entfernbar): `testdruck1\` (Rohlog, CSVs, G-code, 3MF, abgebrochener Versuch 1, Graphen, Detailauswertung), `Messergebnisse_Testdruck1\` (Ergebnisordner fürs Paper), `docs\` (Snapshots von `AGENTS.md`, diesem Handoff, Runbook) und `README.md` mit den Erklärungen zum Testdruck — Dateien, Format, **warum der Anfang nicht synchronisiert ist** und **was deshalb geschehen ist**. Die Dateien `meine_projektarbeit.diff` und `meine_projektarbeit_utf8.diff` im Repo sind veraltete Snapshots: ignorieren.
+**Testdruckdaten im Repo:** `Prusa-Firmware-Buddy\testprint_data\` — seit heute getrackt, auf Wunsch des Nutzers, als Ganzes entfernbar (`git rm -r testprint_data`). Dieselben Dateien noch einmal als git-ignorierte Arbeitskopie in `Prusa-Firmware-Buddy\testprint_sessions\testdruck1\` (dort landen neue Mitschnitte). Datei für Datei:
+
+| Datei (unter `testprint_data\`) | Was sie ist |
+|---|---|
+| `testdruck1\testdruck1_kurz_raw.log` | vollständiger USB-Mitschnitt: 18.169 FWLOG-Zeilen (eine je Planer-Block mit E-Bewegung, auch Rückzüge) + 240 `FilWidth RX`-Zeilen (Live-Sensorwert, alle 5 s, ohne Zeit und Position) + Statuszeilen. Jede Datenzeile trägt das Präfix `FWLOG,` (= 10 Kommafelder); die ersten 12 stehen vor der Kopfzeile, die der Drucker bei `M407 L1` ausgibt (Rohlog-Zeile 345) |
+| `testdruck1\testdruck1_kurz_fwlog.csv` | 18.140 Zeilen, 9 Spalten: textidentisch mit den ersten 18.140 Rohlog-Zeilen (also samt der 12 vor der Kopfzeile); die letzten 29 Rohlog-Zeilen fehlen (beim Logging-Stopp ausgegeben). Grundlage aller Auswertungen |
+| `testdruck1\testdruck1_kurz_clean.csv` | bereinigte Menge: 14.360 Extrusionsblöcke (`msteps_raw > 0`) ab Zeile 2906, 11 Spalten — die 9 der FWLOG-CSV, `msteps_corr` heißt hier `msteps_corr_signed` (Vorzeichen aus `msteps_raw` wiederhergestellt), dazu `zone` und `direction`. Identische Datei in `Messergebnisse_Testdruck1\` |
+| `testdruck1\testdruck1_kurz.gcode` | der gedruckte G-code, 681.389 Bytes, byteidentisch zum Drucklauf; Nachbearbeitung durch `scripts/segment_gcode.py` v1.3.1 |
+| `testdruck1\probekoerper-reduced.3mf` | 3MF-Vorlage des Drucks |
+| `testdruck1\versuch1_abgebrochen\` | Rohlog und CSV des abgebrochenen 1. Versuchs (167 Zeilen, alle 1,75/1,75 mm) |
+| `testdruck1\AUSWERTUNG_TESTDRUCK1.md` | Detailauswertung vom 17.11.2026 |
+| `testdruck1\auswertung_*.png` | 10 Graphen der Auswertung: Durchmesser, Korrektur, Regelgesetz, Richtung, Zonen (2), Microsteps, XY-Karte, Fehler mit und ohne Glättung |
+| `testdruck1\graph_*.png`, `testdruck1\delay_overlay.png` | 5 Graphen der Erstauswertung vom 16.11.2026; Overlay der Delay-Messung vom 03.12.2026 |
+| `Messergebnisse_Testdruck1\` | Ergebnisordner fürs Paper: `ZUSAMMENFASSUNG_TESTDRUCK1.md`, `AUSWERTUNG_TESTDRUCK1.md`, `testdruck1_kurz_clean.csv`, `Graphen\` (10 PNG, dieselben wie `auswertung_*.png`) |
+| `docs\` | Snapshots vom 03.12.2026: `AGENTS.md`, dieses Handoff, `RUNBOOK_TESTDRUCK.md` |
+| `README.md` | Erklärungen zum Testdruck: Ablauf (Abschnitt 1), Dateitabelle (2), Spaltenformate (3), **warum der Anfang nicht synchronisiert ist** (4), **was deshalb geschehen ist** (5), Ergebnisse (6), Nachrechnen (7) |
+
+Die Dateien `meine_projektarbeit.diff` und `meine_projektarbeit_utf8.diff` im Repo sind veraltete Snapshots: ignorieren.
 
 Build (im Firmware-Repo, einige Minuten):
 `python utils/build.py --preset mk4 --build-type release --bootloader no --version-suffix=-SENS1+<rev-count> --version-suffix-short=+<rev-count>`
-Buildnummer = `git rev-list --count HEAD`, Commit vor dem Build. Produkte in `build/products/`.
+Buildnummer = `git rev-list --count HEAD`, Commit vor dem Build; Produkte in `build/products/`. Build 10114 gehört zum Commit `3ab15cf6fd`. Ein Neubau von HEAD trägt eine höhere Nummer (nach `3ab15cf6fd` kamen nur Skripte, Daten und Dokumentation dazu); der Code ist derselbe wie in 10114.
 
 Tests (im Firmware-Repo): `python scripts/pipeline_test.py` → 60/60; `python scripts/test_segment_gcode.py` → 71/71 (beide heute grün).
 
@@ -126,8 +143,8 @@ FWLOG-Format: Firmware 10105 (Testdruck) 9 Spalten `time_ms,x,y,e_factor,msteps_
 | `3ab15cf6fd` | planner.cpp: Lookahead über die geförderte Blocklänge, zwei Schritte; pipeline_test T20 | **Firmware** (Binärstand = Build 10114) |
 | `67cc39cd5e` | Auswertungsskripte vom 17.11. (`auswertung.py`, `fehler_roh.py`) ins Repo | nur Skripte |
 | `26469b627b` | Analyseskripte von heute (`scripts/print_analysis/`, 10 Dateien + README) ins Repo | nur Skripte |
-
-| *(Titel `testprint_data: archive …`)* | `testprint_data/`: Testdruckdaten, Ergebnisse, README mit Erklärungen, Snapshots von `AGENTS.md`, diesem Handoff und dem Runbook | nur Daten/Dokumentation |
+| *(Titel `testprint_data: archive …`)* | `d5ad77e014`: `testprint_data/` — Testdruckdaten, Ergebnisse, README mit Erklärungen, Snapshots von `AGENTS.md`, diesem Handoff und dem Runbook | nur Daten/Dokumentation |
+| *(Titel `testprint_data: refresh the handoff snapshot`)* | nur `testprint_data/docs/HANDOFF_KETTENREVIEW.md` (diese Datei) und zwei berichtigte Angaben in `testprint_data/README.md` (Zahl der Graphen; Rohlog gegen CSV) | nur Dokumentation |
 
 Alle sind gepusht; seit `3ab15cf6fd` enthält HEAD keine Firmware-Änderung mehr.
 
@@ -171,7 +188,7 @@ Bei ausgeschalteter Korrektur (M406) ist `e_factor` der normale Flussfaktor, der
 ### 3.2 Analyseskripte ins Repo — Commits `67cc39cd5e` und `26469b627b`
 
 Die Auswertungs- und Analyseskripte lagen nur im git-ignorierten Datenordner. Sie liegen jetzt in `Prusa-Firmware-Buddy/scripts/print_analysis/` (mit `README.md`) und werden **aus dem Datenordner heraus** aufgerufen (Pfade relativ zum Arbeitsverzeichnis), z. B.
-`cd Prusa-Firmware-Buddy/testprint_sessions/testdruck1 && python ../../scripts/print_analysis/sensor2_bootstrap.py`.
+`cd Prusa-Firmware-Buddy/testprint_sessions/testdruck1 && python ../../scripts/print_analysis/sensor2_bootstrap.py` (lokale Arbeitskopie). Aus einem frischen Klon, ohne das Archiv zu verändern: `cp -r Prusa-Firmware-Buddy/testprint_data/testdruck1 /tmp/testdruck1 && cd /tmp/testdruck1 && python <Klon>/scripts/print_analysis/sensor2_bootstrap.py`.
 Alle Skripte wurden heute aus dem neuen Ort ausgeführt (bis auf `auswertung.py`/`fehler_roh.py`, die ihre Ausgabedateien überschreiben würden: nur kompiliert). Am Datenordner liegt `SCRIPTS_MOVED.txt` als Hinweis. Durch diese zwei Commits ändert sich die Firmware nicht (Binärstand = `3ab15cf6fd` = 10114).
 
 ### 3.3 Dokumentation
@@ -248,7 +265,7 @@ Quelle: `Messergebnisse_Testdruck1\ZUSAMMENFASSUNG_TESTDRUCK1.md` und `AUSWERTUN
 
 **Zu berichtigen:** Die Restfehler-Angabe ist firmware-intern (Befund D). Alle übrigen Zahlen beschreiben das Firmware-Verhalten und bleiben gültig.
 
-Datendateien (nur lokal, `Prusa-Firmware-Buddy/testprint_sessions/testdruck1/`): `testdruck1_kurz_raw.log` (18.169 FWLOG-Zeilen + 240 `FilWidth RX`-Zeilen; im Log trägt jede Zeile das Präfix `FWLOG,` = 10 Kommafelder), `testdruck1_kurz_fwlog.csv` (18.140 Zeilen, 9 Spalten), `testdruck1_kurz_clean.csv`, `testdruck1_kurz.gcode` (681.389 Bytes), `probekoerper-reduced.3mf`, Graphen, `versuch1_abgebrochen\`. Geförderte Länge des Drucks (Planer-Position, monoton): 1875,2 mm.
+Datendateien: im Repo unter `Prusa-Firmware-Buddy\testprint_data\testdruck1\` (Datei für Datei in Abschnitt 1; Spaltenformate in Abschnitt 2 und in `testprint_data\README.md`, Abschnitt 3); lokal zusätzlich die Arbeitskopie in `Prusa-Firmware-Buddy\testprint_sessions\testdruck1\`. Im Rohlog trägt jede Zeile das Präfix `FWLOG,` (= 10 Kommafelder). Geförderte Länge des Drucks (Planer-Position, monoton): 1875,2 mm.
 
 ---
 

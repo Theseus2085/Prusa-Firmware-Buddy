@@ -30,13 +30,13 @@ Die Analysescripts liegen im selben Repo unter `scripts/print_analysis/` (mit ei
 
 | Pfad | Inhalt |
 |---|---|
-| `testdruck1/testdruck1_kurz_raw.log` | vollständiger USB-Mitschnitt: 18.169 FWLOG-Zeilen, 240 `FilWidth RX`-Zeilen, Statuszeilen des Druckers. Gegenüber der CSV enthält er 12 Zeilen vor der CSV-Kopfzeile und die letzten 29 Zeilen (beim Logging-Stopp ausgegeben) |
+| `testdruck1/testdruck1_kurz_raw.log` | vollständiger USB-Mitschnitt: 18.169 FWLOG-Zeilen, 240 `FilWidth RX`-Zeilen, Statuszeilen des Druckers. Die CSV enthält die ersten 18.140 davon textidentisch; die letzten 29 fehlen ihr (beim Logging-Stopp ausgegeben). Die ersten 12 Zeilen stehen im Rohlog noch vor der Kopfzeile (Rohlog-Zeile 345), die der Drucker bei `M407 L1` ausgibt |
 | `testdruck1/testdruck1_kurz_fwlog.csv` | 18.140 FWLOG-Zeilen, 9 Spalten — Grundlage aller Auswertungen |
 | `testdruck1/testdruck1_kurz_clean.csv` | bereinigte Menge: 14.360 Extrusionsblöcke ab Zeile 2906, mit Zone und Fahrtrichtung |
 | `testdruck1/testdruck1_kurz.gcode`, `testdruck1/probekoerper-reduced.3mf` | gedruckter G-code (681.389 Bytes, byteidentisch zum Drucklauf) und 3MF-Vorlage |
 | `testdruck1/versuch1_abgebrochen/` | Rohlog und CSV des abgebrochenen 1. Versuchs (167 Zeilen) |
 | `testdruck1/AUSWERTUNG_TESTDRUCK1.md` | Detailauswertung vom 2026-11-17 |
-| `testdruck1/auswertung_*.png` | 11 Graphen der Auswertung (Durchmesser, Korrektur, Regelgesetz, Richtung, Zonen, Microsteps, XY-Karte, Fehler mit und ohne Glättung) |
+| `testdruck1/auswertung_*.png` | 10 Graphen der Auswertung (Durchmesser, Korrektur, Regelgesetz, Richtung, Zonen, Microsteps, XY-Karte, Fehler mit und ohne Glättung) |
 | `testdruck1/graph_*.png` | 5 Graphen der Erstauswertung vom 2026-11-16 |
 | `testdruck1/delay_overlay.png` | Overlay der Delay-Messung vom 2026-12-03 |
 | `Messergebnisse_Testdruck1/` | aufgeräumter Ergebnisordner fürs Paper: `ZUSAMMENFASSUNG_TESTDRUCK1.md`, `AUSWERTUNG_TESTDRUCK1.md`, bereinigte CSV, 10 Graphen in `Graphen/` |
