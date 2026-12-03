@@ -9,7 +9,8 @@ that communicate over I2C in the final system, plus a diff artifact:
   `../firmware_changes_full.diff` (regenerate from the repo:
   `git diff 77255c9c85 HEAD -- . ':!testprint_data'`) and, for reading,
   `../firmware_changes_full_nowhitespace.diff` (`-w` variant — much of planner/temperature churn
-  is reformatting). The files `meine_projektarbeit*.diff` inside the repo/diff are stale
+  is reformatting). Copies of both for a clone on another machine:
+  `Prusa-Firmware-Buddy/testprint_data/docs/`. The files `meine_projektarbeit*.diff` inside the repo/diff are stale
   snapshots: ignore them.
   **`testprint_data/`** (tracked since 2026-12-03, by the user's request, for the duration of
   the development) archives the 2026-11-16 logged test print: raw capture, CSVs, G-code, graphs,

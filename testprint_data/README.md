@@ -43,8 +43,9 @@ Die Analysescripts liegen im selben Repo unter `scripts/print_analysis/` (mit ei
 | `docs/AGENTS.md` | Snapshot der Projektreferenz vom 2026-12-03 |
 | `docs/HANDOFF_KETTENREVIEW.md` | Snapshot der Übergabe an einen Review-Agenten (Kette Sensor → Düse) vom 2026-12-03, mit allen offenen Befunden |
 | `docs/RUNBOOK_TESTDRUCK.md` | Ablauf eines protokollierten Testdrucks |
+| `docs/firmware_changes_full.diff`, `docs/firmware_changes_full_nowhitespace.diff` | Projekt-Diff ab Gabelpunkt (`77255c9c85`) ohne diesen Ordner, Stand vom 2026-12-03: 41 Dateien. Kopie für einen Klon auf einem anderen Rechner; die `-w`-Fassung ist besser lesbar. Neu erzeugen im Firmware-Repo: `git diff 77255c9c85 HEAD -- . ':!testprint_data'` bzw. mit `-w` |
 
-Maßgeblich sind die Dateien im Workspace (`Firmware_Dev_Paper/`); die drei Snapshots in
+Die Originale liegen im Workspace (`Firmware_Dev_Paper/`); die Snapshots und Diff-Kopien in
 `docs/` sind Momentaufnahmen. Der Arbeitsordner `Prusa-Firmware-Buddy/testprint_sessions/testdruck1/`
 (git-ignoriert) enthält dieselben Daten von Versuch 2; er bleibt der Ablageort für neue Mitschnitte.
 
