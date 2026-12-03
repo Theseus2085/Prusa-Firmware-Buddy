@@ -1420,17 +1420,25 @@ bool Planner::_populate_block(block_t *const block,
      * Volumetric Extrusion Integration / Lookahead Averaging:
      * Sampling a momentary diameter value for a long G-Code segment causes low-frequency aliasing (over/underextrusion).
      * We mitigate this by calculating the length-weighted integral of the cross-sectional area
-     * over the required physical extrusion length (abs_e_mm) using the synchronized delay buffer.
+     * over the physical extrusion length this block delivers (e_raw * e_factor) using the
+     * synchronized spatial queues, which are indexed in delivered filament (delta_mm.e below).
+     * The delivered length depends on the correction factor being computed here, so the
+     * integral runs twice: first with the previous block's factor, then with the factor
+     * just obtained (residual < 0.02 % vs. the exact fixed point).
      *
      * Note: This adjustment updates the target `volumetric_multiplier` and `e_factor`
      * before they are used to compute `e_msteps_float`.
      */
     if (filwidth.enabled && de) {
-        const float abs_e_mm = ABS(de * mm_per_mstep[E_AXIS_N(extruder)]);
-        const float size_ratio = filwidth.get_averaged_size_ratio(abs_e_mm);
+        const float e_raw = ABS(de * mm_per_mstep[E_AXIS_N(extruder)]);
+        float size_ratio = filwidth.get_averaged_size_ratio(e_raw * e_factor[extruder]);
 
-        // Apply the volumetric correction only when correction is enabled (M405/M406)
+        // Apply the volumetric correction only when correction is enabled (M405/M406).
+        // With correction off, e_factor is the plain flow factor and the single
+        // integral above already covers exactly the delivered length.
         if (FilamentWidthSensor::correction_enabled) {
+            planner.apply_filament_width_sensor(size_ratio);
+            size_ratio = filwidth.get_averaged_size_ratio(e_raw * e_factor[extruder]);
             planner.apply_filament_width_sensor(size_ratio);
         }
     }

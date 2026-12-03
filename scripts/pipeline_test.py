@@ -716,6 +716,93 @@ lm.capture(0, 0, 0.2, 1.0, 10, 10, 10.0 / 1520.0)
 check("T19 M407 L1-Reset: seq und cum_e starten neu",
       lm.buf[0][6] == 1 and abs(lm.buf[0][7] - 10.0 / 1520.0) < 1e-9 and lm.dropped == 0)
 
+# --- T20: planner lookahead window = delivered length (two-step integration) ---------
+# planner.cpp _populate_block: Die Queues sind in GEFÖRDERTEM Filament indiziert
+# (delta_mm.e = de * e_factor * mm_per_mstep). Das Integral muss daher über die
+# geförderte Laenge e_raw * e_factor laufen, nicht über die angeorderte G-code-Laenge
+# e_raw. Weil die geförderte Laenge vom gerade berechneten Faktor abhaengt, wird zweimal
+# integriert: 1. Schritt mit dem Faktor des vorigen Blocks, 2. Schritt mit dem eben
+# erhaltenen. Referenz: exakter Fixpunkt f* mit f* * Mittelarea(0..e_raw*f*) = A_nom.
+print("\nT20: Lookahead-Fenster = gefoerderte Laenge (Zwei-Schritt-Integration)")
+def populate_block_sensor(m, e_raw, e_factor_in, mode, passes=2):
+    """Sensor part of _populate_block (non-volumetric). e_factor_in = factor of the
+    previous block (contains the flow factor). Mirrors correction_enabled.
+    mode 'old'  : window = requested length (code before 2026-12-03)
+    mode 'new'  : window = delivered length, `passes` integration passes
+    Returns (ratio %, e_factor after the block)."""
+    e_raw = f32(abs(e_raw))
+    if mode == 'old':
+        ratio = m.get_averaged_size_ratio(e_raw)
+    else:
+        ef = e_factor_in
+        ratio = m.get_averaged_size_ratio(f32(e_raw * ef))
+        if m.correction_enabled:
+            # apply_filament_width_sensor: e_factor = flow * (1 + ratio/100) -> next pass
+            for _ in range(passes - 1):
+                ef = f32(f32(e_factor_in) * f32(f32(f32(1) + f32(f32(0.01) * ratio))))
+                ratio = m.get_averaged_size_ratio(f32(e_raw * ef))
+    if m.correction_enabled:
+        return ratio, f32(f32(1) + f32(f32(0.01) * ratio))
+    return ratio, e_factor_in
+
+def volume_error_pct(m, e_raw, ratio, ef):
+    """100 * (extruded volume / nominal volume - 1): the block extrudes e_raw*ef of the
+    real filament (mean area over that length) with factor ef = 1 + ratio/100."""
+    r_del = m.get_averaged_size_ratio(f32(e_raw * ef))   # mean area over the delivered length
+    return float(f32(f32(f32(f32(1) + f32(f32(0.01) * ratio)) / f32(f32(1) + f32(f32(0.01) * r_del))) - f32(1))) * 100.0
+
+# Queue-Aufbau: 400 Proben zu je 1 mm; duennes Filament (1.60/1.60) ab Duesenposition ~402
+m = make_new()
+for step in range(400):
+    m.advance_e(f32(1.0))
+    thin_a = f32(m.pos + OFFSET1_MM) >= f32(401.5)   # Sample bei pos 262 -> Ziel 402.0
+    thin_b = f32(m.pos + OFFSET2_MM) >= f32(401.5)   # Sample bei pos 188 -> Ziel 401.8
+    m.handle_frame(build_frame(f32(1.60) if thin_a else NOMINAL_MM,
+                               f32(1.60) if thin_b else NOMINAL_MM))
+check("T20 Queue-Position = 400 mm, Ziele liegen im Fenster",
+      float(m.pos) == 400.0 and m.size[0] > 0 and m.size[1] > 0, f"pos={float(m.pos)}")
+
+E_RAW = f32(2.5)                                      # Block: 2.0 mm nominal + 0.5 mm duenn
+r_old, ef_old = populate_block_sensor(m, E_RAW, f32(1.0), 'old')
+r_new, ef_new = populate_block_sensor(m, E_RAW, f32(1.0), 'new', passes=2)
+r_ref, ef_ref = populate_block_sensor(m, E_RAW, f32(1.0), 'new', passes=8)   # konvergiert = Fixpunkt
+
+err_old = volume_error_pct(m, E_RAW, r_old, ef_old)
+err_new = volume_error_pct(m, E_RAW, r_new, ef_new)
+err_ref = volume_error_pct(m, E_RAW, r_ref, ef_ref)
+check("T20 alter Code: Block zu kurz integriert (Volumenfehler < -0.4 %)", err_old < -0.4, f"{err_old:+.3f} %")
+check("T20 zwei Schritte: Fehler unter 0.15 %, mindestens 4x kleiner",
+      abs(err_new) < 0.15 and abs(err_new) < abs(err_old) / 4,
+      f"neu {err_new:+.3f} %, alt {err_old:+.3f} %")
+check("T20 Fixpunkt (8 Schritte) nahe 0 -> Referenz konsistent", abs(err_ref) < 0.02, f"{err_ref:+.3f} %")
+check("T20 zweiter Schritt bewegt den Faktor zum Fixpunkt",
+      abs(float(ef_new) - float(ef_ref)) < abs(float(ef_old) - float(ef_ref)),
+      f"alt={float(ef_old):.5f} neu={float(ef_new):.5f} Fixpunkt={float(ef_ref):.5f}")
+
+# Korrektur aus (M406): e_factor = Flussfaktor, ein Schritt deckt exakt die gefoerderte Laenge
+m2 = make_new()
+for step in range(400):
+    m2.advance_e(f32(1.0))
+    m2.handle_frame(build_frame(f32(1.60) if f32(m2.pos + OFFSET1_MM) >= f32(401.5) else NOMINAL_MM, NOMINAL_MM))
+m2.correction_enabled = False
+flow = f32(1.1)
+r_off, ef_off = populate_block_sensor(m2, E_RAW, flow, 'new', passes=2)
+r_direct = m2.get_averaged_size_ratio(f32(E_RAW * flow))
+r_req = m2.get_averaged_size_ratio(E_RAW)
+check("T20 M406: Fenster = e_raw * Flussfaktor (exakt die gefoerderte Laenge), Faktor unveraendert",
+      float(r_off) == float(r_direct) and float(ef_off) == float(flow) and float(r_direct) != float(r_req),
+      f"r={float(r_off):.4f} ueber {float(E_RAW * flow):.2f} mm")
+
+# Konstantes Filament: kein Unterschied zwischen alt und neu (keine Regression)
+m3 = make_new()
+for step in range(300):
+    m3.advance_e(f32(1.0))
+    m3.handle_frame(build_frame(f32(1.65), f32(1.72)))
+r3o, _ = populate_block_sensor(m3, f32(3.0), f32(1.0), 'old')
+r3n, _ = populate_block_sensor(m3, f32(3.0), f32(1.0), 'new')
+check("T20 konstantes Filament: alt == neu (bis auf float32-Summenrauschen)",
+      abs(float(r3o) - float(r3n)) < 1e-3, f"alt={float(r3o):.6f} neu={float(r3n):.6f}")
+
 # --- Summary ------------------------------------------------------------------
 print("\n" + "=" * 74)
 failed = [r for r in results if r[1] == FAIL]
